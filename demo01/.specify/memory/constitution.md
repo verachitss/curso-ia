@@ -1,50 +1,102 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: none -> 1.0.0
+- Modified principles: none; initial constitution established
+- Added sections: Core Principles, Additional Constraints, Development Workflow,
+  Governance
+- Removed sections: none
+- Follow-up TODOs: confirm the original ratification date
+-->
+
+# Demo01 Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Código limpio y mantenible
+El código MUST ser claro, cohesivo y fácil de modificar. Las funciones y módulos
+MUST tener responsabilidades delimitadas, evitar duplicación innecesaria y usar
+nombres descriptivos. Los comentarios MUST estar en español y explicar decisiones
+o reglas no evidentes, no repetir literalmente el código.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: una base de código comprensible reduce el coste de mantenimiento y
+permite que el proyecto sea evolucionado por distintas personas.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Interfaz accesible y responsiva
+La interfaz MUST diseñarse mobile-first y MUST funcionar en las resoluciones
+objetivo sin desplazamiento horizontal accidental. Toda interacción MUST poder
+realizarse con teclado, conservar un orden de foco lógico y exponer nombres,
+estados y mensajes comprensibles para tecnologías de asistencia. El contraste,
+los tamaños de interacción y los estados de error MUST ser verificables durante
+la revisión manual.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: la accesibilidad y la adaptación a pantallas pequeñas son requisitos
+funcionales, no mejoras posteriores.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Simplicidad tecnológica
+El proyecto MUST usar únicamente HTML, CSS y JavaScript vanilla, salvo una
+decisión de gobierno posterior que modifique esta constitución. No se añadirán
+frameworks, librerías ni herramientas externas cuando la plataforma web nativa
+resuelva el requisito con complejidad razonable.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: limitar la superficie tecnológica facilita el aprendizaje, la
+portabilidad y la ejecución del proyecto.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Persistencia local
+Los datos de la aplicación MUST persistir en `localStorage` para simular una base
+de datos. Las operaciones de lectura y escritura MUST centralizarse en una capa
+identificable, manejar datos ausentes o inválidos sin romper la interfaz y
+mantener un formato serializable y versionable.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: una frontera explícita de persistencia permite sustituir el simulador
+por un servicio real sin mezclar almacenamiento con la presentación.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Pruebas manuales de operaciones críticas
+El 100% de las funciones críticas de creación, lectura, actualización y borrado
+(CRUD) MUST contar con pruebas manuales documentadas. Cada prueba MUST indicar
+precondiciones, pasos, datos usados y resultado esperado, y MUST cubrir al menos
+el caso exitoso, datos inválidos y persistencia tras recargar cuando aplique.
+
+Rationale: las pruebas documentadas hacen reproducible la verificación de los
+flujos que pueden alterar o perder datos.
+
+### VI. Autocontención y ausencia de dependencias externas
+El proyecto MUST ejecutarse con sus archivos versionados y las capacidades
+estándar del navegador, sin CDN, paquetes descargados en tiempo de ejecución,
+servicios externos ni dependencias no versionadas. Los recursos necesarios MUST
+estar incluidos localmente y el funcionamiento básico MUST permanecer disponible
+sin conexión a Internet.
+
+Rationale: la autocontención garantiza instalaciones reproducibles y reduce
+riesgos operativos y de disponibilidad.
+
+## Additional Constraints
+
+La estructura del proyecto MUST separar, como mínimo, el marcado, los estilos y
+la lógica cuando su tamaño lo justifique. Los datos almacenados en el navegador
+MUST tratarse como datos locales no sensibles; nunca se almacenarán secretos,
+credenciales ni información que requiera protección fuera de un entorno local.
+
+## Development Workflow
+
+Cada cambio MUST comprobar su impacto en los seis principios. Antes de dar por
+terminada una funcionalidad CRUD, la persona responsable MUST ejecutar y
+documentar sus pruebas manuales. La revisión MUST incluir teclado, foco,
+mensajes de estado, viewport móvil y persistencia tras recarga. Las decisiones
+que introduzcan complejidad o una excepción tecnológica MUST registrar su motivo
+y alcance en la documentación del cambio.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Esta constitución prevalece sobre prácticas informales del proyecto. Toda
+enmienda MUST describir el motivo, el impacto, los principios afectados y la
+migración necesaria; además, MUST actualizar este documento y su informe de
+impacto en el mismo cambio. La revisión de cumplimiento MUST realizarse antes
+de integrar cambios funcionales y MUST verificar accesibilidad, simplicidad,
+persistencia, pruebas CRUD y autocontención según corresponda.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Las versiones siguen SemVer: MAJOR para eliminar o redefinir de forma
+incompatible un principio; MINOR para añadir un principio o ampliar
+materialmente el gobierno; PATCH para aclaraciones o correcciones sin cambio
+semántico. La fecha de última enmienda se actualiza en cada cambio efectivo.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): confirmar fecha de adopción original | **Last Amended**: 2026-08-27
